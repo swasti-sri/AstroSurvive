@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AstroSurvive - 5 Day Survival Game</title>
+ <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="external-header">
+    <h1 class="external-title">AstroSurvive</h1>
+    <p class="external-subtitle">5-Day Logical Math Survival Game</p>
+  </header>
+  <main class="game-box">
+    <section id="intro-screen">
+      <h2>Mission Briefing</h2>
+      <div class="intro-details">
+        <p>
+          You are stranded on a deep-space with failing life support.
+          A rescue shuttle will reach your spaceship in <span class="highlight-cyan">5 days</span>.
+        </p>
+        <h3>Survival Protocol</h3>
+        <ul>
+          <li>
+            You begin with <span class="highlight-cyan">60% Oxygen</span> and
+            <span class="highlight-green">60% Battery</span>.
+          </li>
+          <li>
+            Each new day drains <span class="highlight-red">15%</span> from both systems automatically.
+          </li>
+          <li>
+            Solve the terminal's logic alert within <span class="highlight-cyan">40 seconds</span> to restore
+            <span class="highlight-green">+20%</span> to the targeted system.
+          </li>
+          <li>
+            A wrong answer or timeout triggers a system glitch costing an extra
+            <span class="highlight-red">-10%</span>.
+          </li>
+          <li>
+            If either Oxygen or Battery drops to <span class="highlight-red">0%</span>, life support fails. Survive Day 5 to win!
+          </li>
+        </ul>
+      </div>
+      <button id="start-btn" class="start-btn">Initialize Mission</button>
+    </section>
+    <section id="game-screen" class="hidden">
+      <div class="mission-header-bar">
+        <div class="mission-badge">
+          <span class="pulse-dot"></span>
+          <span>Mission Day <span id="day-text">1</span> / 5</span>
+        </div>
+      </div>
+      <div class="hud-grid">
+        <div class="hud-card oxygen-card" id="oxygen-card">
+          <div class="hud-card-top">
+            <span class="hud-label">Oxygen</span>
+  
+          </div>
+          <div class="hud-value" id="oxygen-text">60%</div>
+          <div class="progress-track">
+            <div class="progress-fill oxygen-fill" id="oxygen-bar" style="width: 60%;"></div>
+          </div>
+        </div>
+        <div class="hud-card battery-card" id="battery-card">
+          <div class="hud-card-top">
+            <span class="hud-label">Battery</span>
+            
+          </div>
+          <div class="hud-value" id="battery-text">60%</div>
+          <div class="progress-track">
+            <div class="progress-fill battery-fill" id="battery-bar" style="width: 60%;"></div>
+          </div>
+        </div>
+        <div class="hud-card timer-card" id="timer-card">
+          <div class="hud-card-top">
+            <span class="hud-label">Reboot Timer</span>
+           
+          </div>
+          <div class="hud-value"><span id="timer-text">40</span>s</div>
+          <div class="progress-track">
+            <div class="progress-fill timer-fill" id="timer-bar" style="width: 100%;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="puzzle-card" id="puzzle-area">
+        <div id="alert-label" class="alert-pill oxygen-alert">OXYGEN ALERT (+20% Oxygen)</div>
+        <p id="question-text" class="question-text">Loading diagnostic puzzle...</p>
+        <div class="answer-row">
+          <input type="text" id="answer-input" placeholder="Enter reboot code..." autocomplete="off" />
+          <button id="submit-btn">Transmit</button>
+        </div>
+      </div>
+      <p id="status-msg" class="status-msg"></p>
+      <button id="restart-btn" class="restart-btn hidden">Play Again</button>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
