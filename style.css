@@ -142,10 +142,6 @@
       box-shadow: 0 0 10px #38bdf8;
       animation: pulseGlow 1.8s infinite ease-in-out;
     }
-    .rescue-eta {
-      font-size: 0.88rem;
-      color: #94a3b8;
-    }
     .hud-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
