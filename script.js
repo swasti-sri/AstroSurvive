@@ -54,7 +54,6 @@ let day = 1;
     const gameScreen = document.getElementById("game-screen");
     const startBtn = document.getElementById("start-btn");
     const dayText = document.getElementById("day-text");
-    const rescueEtaText = document.getElementById("rescue-eta-text");
     const timerText = document.getElementById("timer-text");
     const timerCard = document.getElementById("timer-card");
     const timerBar = document.getElementById("timer-bar");
@@ -77,13 +76,6 @@ let day = 1;
       if (oxygen < 0) oxygen = 0;
       if (battery < 0) battery = 0;
       dayText.textContent = day;
-      const daysRemaining = maxDays - day + 1;
-      if(rescueEtaText){
-      rescueEtaText.textContent =
-        daysRemaining === 1
-          ? "Rescue Shuttle ETA: Final Day"
-          : `Rescue Shuttle ETA: ${daysRemaining} Days`;
-      }
       oxygenText.textContent = oxygen + "%";
       oxygenBar.style.width = oxygen + "%";
       oxygenCard.classList.toggle("low-resource", oxygen <= 25);
